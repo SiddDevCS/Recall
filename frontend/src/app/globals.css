@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --recall-bg: #0f172a;
+    --recall-accent: #6366f1;
+    --recall-blue: #3b82f6;
+    --recall-surface: #ffffff;
+    --recall-card: #1e293b;
+    --recall-border: #334155;
+    --recall-muted: #e5e7eb;
+    --recall-text: #111827;
+    --recall-text-secondary: #6b7280;
+    --recall-text-on-dark: #f8fafc;
+    --recall-text-muted-dark: #94a3b8;
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-recall-bg font-sans text-recall-text-on-dark;
+  }
+}
+
+@layer utilities {
+  .recall-gradient-text {
+    @apply bg-gradient-to-r from-white to-recall-text-muted-dark bg-clip-text text-transparent;
+  }
+
+  .recall-card-surface {
+    @apply rounded-recall-lg border border-recall-border/60 bg-recall-card shadow-recall transition-all duration-200;
+  }
+
+  .recall-card-surface:hover {
+    @apply border-recall-border bg-recall-card-hover shadow-recall-lg;
+  }
+
+  .recall-card-light {
+    @apply rounded-recall-lg border border-recall-muted/80 bg-recall-surface shadow-recall transition-all duration-200;
+  }
+}

@@ -1,0 +1,12 @@
+-- Optional demo seed (run manually after creating a user via login)
+-- Replace USER_ID with your user's UUID from the users table.
+
+-- Example calendar event for Friday matching (uncomment and set user id):
+-- INSERT INTO calendar_events (user_id, external_event_id, title, start_time, end_time)
+-- VALUES (
+--   'YOUR-USER-UUID',
+--   'demo-event-1',
+--   'Friday Sales Review',
+--   (date_trunc('week', now()) + interval '4 days' + interval '14 hours'),
+--   (date_trunc('week', now()) + interval '4 days' + interval '15 hours')
+-- );

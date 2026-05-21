@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wia-postgres
+    environment:
+      POSTGRES_USER: wia
+      POSTGRES_PASSWORD: wia_dev_password
+      POSTGRES_DB: workplace_intelligence
+    ports:
+      # Host 5433 avoids conflict with a local Postgres on 5432
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wia -d workplace_intelligence"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
